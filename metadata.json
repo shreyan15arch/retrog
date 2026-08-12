@@ -1,0 +1,6 @@
+{
+  "name": "RetroShreyan",
+  "description": "Nostalgic retro lofi music player with ambient soundscapes, floating cassette visuals, CRT CRT/VHS overlay, and nostalgic quotes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

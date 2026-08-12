@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-cormorant {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .font-vt323 {
+    font-family: 'VT323', monospace;
+  }
+  .font-marker {
+    font-family: 'Permanent Marker', cursive;
+  }
+  .font-outfit {
+    font-family: 'Outfit', sans-serif;
+  }
+  .font-mono-tech {
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .font-press-start {
+    font-family: 'Press Start 2P', monospace;
+  }
+
+  /* Ambient glowing blur orbs from design theme */
+  .glow-pink-bg {
+    filter: blur(90px);
+    background: #d946ef;
+    opacity: 0.12;
+  }
+  .glow-blue-bg {
+    filter: blur(90px);
+    background: #06b6d4;
+    opacity: 0.12;
+  }
+
+  /* Neon text glows */
+  .glow-pink {
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.8), 0 0 20px rgba(255, 0, 255, 0.5), 0 0 30px rgba(255, 0, 255, 0.3);
+  }
+  .glow-cyan {
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.8), 0 0 20px rgba(0, 242, 255, 0.5), 0 0 30px rgba(0, 242, 255, 0.3);
+  }
+  .glow-amber {
+    text-shadow: 0 0 8px rgba(255, 180, 0, 0.8), 0 0 20px rgba(255, 180, 0, 0.5);
+  }
+  .glow-green {
+    text-shadow: 0 0 8px rgba(0, 255, 100, 0.8), 0 0 15px rgba(0, 255, 100, 0.4);
+  }
+
+  .box-glow-pink {
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3), inset 0 0 15px rgba(255, 0, 255, 0.2);
+  }
+  .box-glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3), inset 0 0 15px rgba(0, 242, 255, 0.2);
+  }
+}
+
+/* CRT Screen Scanlines Overlay */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.015), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  z-index: 90;
+  animation: crtFlicker 0.12s infinite;
+}
+
+.crt-vhs-lines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+  background-size: 100% 30px;
+  pointer-events: none;
+  z-index: 91;
+  animation: vhsBar 8s linear infinite;
+}
+
+.crt-curvature {
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.8), inset 0 0 30px rgba(0,0,0,0.9);
+  border-radius: 12px;
+}
+
+@keyframes crtFlicker {
+  0% { opacity: 0.96; }
+  50% { opacity: 1.0; }
+  100% { opacity: 0.98; }
+}
+
+@keyframes vhsBar {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-tape {
+  animation: spinSlow 2s linear infinite;
+}
+
+.animate-spin-tape-fast {
+  animation: spinSlow 0.8s linear infinite;
+}
+
+@keyframes cassetteFloat {
+  0%, 100% { transform: translateY(0) rotateX(4deg); }
+  50% { transform: translateY(-14px) rotateX(-4deg); }
+}
+
+.animate-cassette-float {
+  animation: cassetteFloat 4s ease-in-out infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 0, 255, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 255, 0.7);
+}
+
